@@ -1,8 +1,12 @@
-# Inbox Sidebar
+# Better Inbox Sidebar
 
-[![CI](https://github.com/wy3z/bb-plugin-thread-inbox/actions/workflows/ci.yml/badge.svg)](https://github.com/wy3z/bb-plugin-thread-inbox/actions/workflows/ci.yml)
+A fork of [Inbox Sidebar](https://github.com/wy3z/bb-plugin-thread-inbox)
+by [wy3z](https://github.com/wy3z), which is archived. Changes in this fork:
 
-A compact inbox-style sidebar for BB with nested child threads, persistent
+- Thread cards show each provider's own logo, so plugin providers such as
+  Antigravity get their icon instead of a grey dot.
+
+Inbox Sidebar is a compact inbox-style sidebar for BB with nested child threads, persistent
 ordering, parking controls, provider marks, and Git metadata. It is a standalone
 evolution of [T3 Sidebar](https://github.com/SawyerHood/bb-plugin-t3sidebar)
 by [Sawyer Hood](https://github.com/SawyerHood).
@@ -36,14 +40,14 @@ by [Sawyer Hood](https://github.com/SawyerHood).
 ## Install
 
 ```sh
-bb plugin install git:https://github.com/wy3z/bb-plugin-thread-inbox.git@^0.2.2
+bb plugin install git:https://github.com/risonsimon/bb-plugin-better-inbox-sidebar
 ```
 
-Select **Inbox Sidebar** under **Settings → Appearance → Sidebar**. Update a
+Select **Better Inbox Sidebar** under **Settings → Appearance → Sidebar**. Update a
 stable installation with:
 
 ```sh
-bb plugin update thread-inbox
+bb plugin update better-inbox-sidebar
 ```
 
 ## Behavior

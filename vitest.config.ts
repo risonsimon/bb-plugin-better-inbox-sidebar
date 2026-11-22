@@ -23,7 +23,7 @@ export default defineConfig({
   test: {
     server: { deps: { inline: ["@get-bb/plugin-sdk"] } },
     silent: "passed-only",
-    name: "bb-plugin-thread-inbox",
+    name: "bb-plugin-better-inbox-sidebar",
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules/**"],
   },

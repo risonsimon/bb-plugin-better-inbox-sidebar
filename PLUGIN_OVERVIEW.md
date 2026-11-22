@@ -24,6 +24,6 @@ Filter by project, search with BB's sidebar search, and rename threads inline.
 
 ## Requirements
 
-Requires BB 0.37.0 or later. Select **Inbox Sidebar** in **Settings → Appearance → Sidebar** after installation. No separate service or account is required.
+Requires BB 0.37.0 or later. Select **Better Inbox Sidebar** in **Settings → Appearance → Sidebar** after installation. No separate service or account is required.
 
-An evolution of [T3 Sidebar](https://github.com/SawyerHood/bb-plugin-t3sidebar) by [Sawyer Hood](https://github.com/SawyerHood), released under the MIT license.
+A fork of [Inbox Sidebar](https://github.com/wy3z/bb-plugin-thread-inbox) by [wy3z](https://github.com/wy3z), which is an evolution of [T3 Sidebar](https://github.com/SawyerHood/bb-plugin-t3sidebar) by [Sawyer Hood](https://github.com/SawyerHood), released under the MIT license.

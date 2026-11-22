@@ -2,6 +2,7 @@
 // these are inline `<svg>` paths, a CSS mask and a CSS-drawn dot; `role="img"`
 // with an `aria-label` is the correct pattern and `<img>` cannot express them.
 import { useEffect, useState } from "react";
+import { experimental_useProviders as useProviders } from "@get-bb/plugin-sdk/app";
 import { cn } from "./lib/utils";
 import { TRAILING_GLYPH_BOX_CLASS } from "./StatusSlot";
 import { providerMark } from "./provider-marks";
@@ -49,9 +50,14 @@ export function ProviderGlyph({
   className?: string;
 }) {
   const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
+  const { providers } = useProviders();
+  // Rows only know the provider id, so look the provider up here. That gives
+  // plugin providers (which this table cannot know about) their own logo.
+  const info: ProviderGlyphInfo | undefined =
+    provider ?? providers.find((entry) => entry.id === providerId);
   const box = cn(TRAILING_GLYPH_BOX_CLASS, className);
-  const displayName = provider?.displayName ?? providerLabel(providerId);
-  const logoUrl = safeLogoUrl(provider?.logoUrl ?? null);
+  const displayName = info?.displayName ?? providerLabel(providerId);
+  const logoUrl = safeLogoUrl(info?.logoUrl ?? null);
   const maskedLogoUrl = logoUrl === failedLogoUrl ? null : logoUrl;
 
   // A mask reports nothing when its URL fails: it just paints an empty box.

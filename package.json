@@ -1,20 +1,20 @@
 {
-  "name": "bb-plugin-thread-inbox",
-  "version": "0.2.2",
+  "name": "bb-plugin-better-inbox-sidebar",
+  "version": "0.3.0",
   "type": "module",
   "description": "Keep threads in order with nested children, snooze and settle controls, and Git status at a glance.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wy3z/bb-plugin-thread-inbox.git"
+    "url": "git+https://github.com/risonsimon/bb-plugin-better-inbox-sidebar.git"
   },
-  "homepage": "https://github.com/wy3z/bb-plugin-thread-inbox#readme",
+  "homepage": "https://github.com/risonsimon/bb-plugin-better-inbox-sidebar#readme",
   "engines": {
     "bb": ">=0.37.0",
     "bbPluginSdk": ">=0.4.3"
   },
   "bb": {
-    "name": "Inbox Sidebar",
+    "name": "Better Inbox Sidebar",
     "description": "Keep threads in order with nested children, snooze and settle controls, and Git status at a glance.",
     "branding": {
       "icon": "PanelLeft"
