@@ -18,7 +18,7 @@ by [Sawyer Hood](https://github.com/SawyerHood).
 - **Follow delegated work.** Expand child threads beneath their parent, see
   descendant activity on the parent card, and jump between related threads from the header.
 - **Clear the inbox without archiving.** Snooze for 30 minutes, 2 hours, 1 day,
-  or 1 week, or settle a quiet thread into a collapsed shelf. Live descendant work
+  3 days, or 1 week, or settle a quiet thread into a collapsed shelf. Live descendant work
   prevents its parent from being parked.
 - **Triage from the keyboard or touch screen.** Settle the open thread with
   `Ctrl+Alt+S`, including from the chat composer. Swipe a card left to settle or
@@ -57,7 +57,7 @@ bb plugin update better-inbox-sidebar
 - Parents collapse by default; opening or searching for a child expands its
   parent automatically.
 - Live descendant work prevents the parent from being parked.
-- Snooze offers presets for 30 minutes, 2 hours, 1 day, or 1 week.
+- Snooze offers presets for 30 minutes, 2 hours, 1 day, 3 days, or 1 week.
 - Snoozed, settled, and inactive groups remain in compact collapsed shelves
   until opened.
 

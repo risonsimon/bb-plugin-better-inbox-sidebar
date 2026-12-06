@@ -8,7 +8,7 @@ Expand children beneath their parent and see descendant activity reflected on th
 
 ## Triage without losing work
 
-- Snooze a thread for 30 minutes, 2 hours, 1 day, or 1 week.
+- Snooze a thread for 30 minutes, 2 hours, 1 day, 3 days, or 1 week.
 - Settle quiet threads into a collapsed shelf without archiving them.
 - Press `Ctrl+Alt+S` to settle the open thread, including while typing in the chat composer. On Mac, use `Control+Option+S`.
 - On touch screens, swipe a card left to settle or right to choose a snooze time.

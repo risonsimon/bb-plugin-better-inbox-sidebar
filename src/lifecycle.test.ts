@@ -154,6 +154,7 @@ describe("resolveSnoozePresets", () => {
       { id: "30m", label: "30 minutes", duration: 30 * 60_000 },
       { id: "2h", label: "2 hours", duration: 2 * 60 * 60_000 },
       { id: "1d", label: "1 day", duration: 24 * 60 * 60_000 },
+      { id: "3d", label: "3 days", duration: 3 * 24 * 60 * 60_000 },
       { id: "1w", label: "1 week", duration: 7 * 24 * 60 * 60_000 },
     ]);
   });

@@ -761,6 +761,7 @@ describe("parking threads", () => {
     expect(within(content).getByText("30 minutes")).toBeDefined();
     expect(within(content).getByText("2 hours")).toBeDefined();
     expect(within(content).getByText("1 day")).toBeDefined();
+    expect(within(content).getByText("3 days")).toBeDefined();
     expect(within(content).getByText("1 week")).toBeDefined();
 
     fireEvent.click(within(content).getByText("30 minutes"));

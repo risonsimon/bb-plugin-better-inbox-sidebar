@@ -104,7 +104,7 @@ export function snoozeWakeLabel(snoozedUntil: number, now: number): string {
   return `${Math.ceil(remaining / DAY_MS)}d`;
 }
 
-export type SnoozePresetId = "30m" | "2h" | "1d" | "1w";
+export type SnoozePresetId = "30m" | "2h" | "1d" | "3d" | "1w";
 
 export interface SnoozePreset {
   id: SnoozePresetId;
@@ -122,6 +122,7 @@ export function resolveSnoozePresets(now: Date): SnoozePreset[] {
     },
     { id: "2h", label: "2 hours", snoozedUntil: now.getTime() + 2 * HOUR_MS },
     { id: "1d", label: "1 day", snoozedUntil: now.getTime() + DAY_MS },
+    { id: "3d", label: "3 days", snoozedUntil: now.getTime() + 3 * DAY_MS },
     { id: "1w", label: "1 week", snoozedUntil: now.getTime() + 7 * DAY_MS },
   ];
 }
