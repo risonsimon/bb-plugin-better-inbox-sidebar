@@ -76,16 +76,17 @@ function useListAutoAnimate<T extends HTMLElement>() {
  * control the host has no equivalent for: the project scope picker.
  */
 export function ThreadInbox({
+  isCompactViewport,
   activeThreadId,
   onNavigate,
   searchQuery,
 }: PluginThreadListProps) {
   const { status, threads: rawThreads, projects } = useSidebarThreads();
-  const threads = useMemo(() => resolveThreadDisplayTitles(rawThreads), [rawThreads]);
+
   const actions = useSidebarThreadActions();
   const rpc = useRpc<typeof threadInboxRpcContract>();
   const realtimeState = useRealtimeConnectionState();
-  const [inactiveAfterHours, setInactiveAfterHours] = useState<number | null>(null);
+  const [inactiveAfterHours, setInactiveAfterHours] = useState<number | null | undefined>(undefined);
   const settingsRequestSeq = useRef(0);
   const loadSettings = useCallback(async () => {
     const seq = ++settingsRequestSeq.current;
@@ -94,12 +95,23 @@ export function ThreadInbox({
       if (seq !== settingsRequestSeq.current) return;
       setInactiveAfterHours(value.inactiveThreadsEnabled ? value.inactiveAfterHours : null);
     } catch {
-      // During backend reloads (and in older harnesses), keep the shelf off.
+      // Keep any previously loaded settings during a backend reload.
+      if (seq === settingsRequestSeq.current) {
+        setInactiveAfterHours((current) => current === undefined ? null : current);
+      }
     }
   }, [rpc]);
   useEffect(() => { void loadSettings(); }, [loadSettings, realtimeState]);
   useRealtime("sidebar-settings", () => { void loadSettings(); });
-  const lifecycle = useLifecycle(threads);
+  const lifecycle = useLifecycle(rawThreads);
+  // Before the first snapshot every settled thread looks active. Avoid
+  // creating cards, animation observers and Git requests for that whole list.
+  const waitForShelves = (isCompactViewport || rawThreads.length > 50) &&
+    (lifecycle.initialLoad !== "ready" || inactiveAfterHours === undefined);
+  const threads = useMemo(
+    () => waitForShelves ? [] : resolveThreadDisplayTitles(rawThreads),
+    [rawThreads, waitForShelves],
+  );
   const settlingRef = useRef(false);
   useEffect(() => {
     const onSettle = (event: globalThis.KeyboardEvent) => {
@@ -178,7 +190,7 @@ export function ThreadInbox({
             ),
           },
           now,
-          inactiveAfterHours,
+          inactiveAfterHours ?? null,
         )
       ) onInactiveShelf.push(thread);
       else active.push(thread);
@@ -720,6 +732,12 @@ export function ThreadInbox({
           >
             Could not load threads.
           </p>
+        ) : waitForShelves ? (
+          lifecycle.initialLoad === "error" ? (
+            <button type="button" className="p-2 text-xs" onClick={() => void lifecycle.retry()}>
+              Could not load thread status. Try again
+            </button>
+          ) : <p role="status" className="p-2 text-xs">Loading threads…</p>
         ) : pinned.length + inbox.length + inactive.length + snoozed.length + settled.length ===
           0 ? (
           <p

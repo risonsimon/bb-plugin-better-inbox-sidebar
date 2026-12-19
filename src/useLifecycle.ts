@@ -26,6 +26,8 @@ export function isWorking(thread: PluginSidebarThread): boolean {
 }
 
 export interface LifecycleApi {
+  initialLoad: "loading" | "ready" | "error";
+  retry(): Promise<void>;
   shelfFor(
     thread: PluginSidebarThread,
     descendants?: readonly PluginSidebarThread[],
@@ -59,6 +61,7 @@ export function useLifecycle(
 ): LifecycleApi {
   const rpc = useRpc<typeof threadInboxRpcContract>();
   const realtimeState = useRealtimeConnectionState();
+  const [initialLoad, setInitialLoad] = useState<LifecycleApi["initialLoad"]>("loading");
   const [rows, setRows] = useState<ReadonlyMap<string, ThreadLifecycleRow>>(
     () => new Map(),
   );
@@ -70,9 +73,18 @@ export function useLifecycle(
   const requestSeq = useRef(0);
   const refresh = useCallback(async () => {
     const seq = ++requestSeq.current;
-    const result = await rpc.call("listLifecycle", {});
-    if (seq !== requestSeq.current) return;
-    setRows(new Map(result.rows.map((row) => [row.threadId, row])));
+    setInitialLoad((state) => state === "error" ? "loading" : state);
+    try {
+      const result = await rpc.call("listLifecycle", {});
+      if (seq !== requestSeq.current) return;
+      setRows(new Map(result.rows.map((row) => [row.threadId, row])));
+      setInitialLoad("ready");
+    } catch {
+      // Keep the last good snapshot during a failed background refresh.
+      if (seq === requestSeq.current) {
+        setInitialLoad((state) => state === "ready" ? state : "error");
+      }
+    }
   }, [rpc]);
 
   useEffect(() => {
@@ -127,6 +139,8 @@ export function useLifecycle(
       await rpc.call(method, { threadId });
     };
     return {
+      initialLoad,
+      retry: refresh,
       shelfFor: (thread, descendants = []) =>
         resolveShelf(rows.get(thread.id), signalsFor(thread, descendants), now),
       canPark: (thread, descendants = []) =>
@@ -149,5 +163,5 @@ export function useLifecycle(
         await rpc.call("snooze", { threadId, snoozedUntil });
       },
     };
-  }, [now, refresh, rows, rpc]);
+  }, [initialLoad, now, refresh, rows, rpc]);
 }

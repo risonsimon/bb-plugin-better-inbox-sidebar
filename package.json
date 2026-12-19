@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-better-inbox-sidebar",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "type": "module",
   "description": "Keep threads in order with nested children, snooze and settle controls, and Git status at a glance.",
   "license": "MIT",

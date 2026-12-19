@@ -1189,3 +1189,40 @@ describe("pull request metadata", () => {
     expect(screen.queryByRole("link", { name: "#412" })).toBeNull();
   });
 });
+
+it("avoids mounting settled cards while the compact sidebar loads", async () => {
+  const threads = Array.from({ length: 753 }, (_, i) =>
+    thread({ id: String(i), title: "Thread " + i }),
+  );
+  const rows = threads.slice(0, 740).map(({ id }) => ({
+    threadId: id, settledAt: 200, snoozedAt: null, snoozedUntil: null,
+  }));
+  renderSlot(inbox, { ...listProps, isCompactViewport: true }, {
+    sidebarThreads: { status: "ready", threads, projects: [] },
+    rpc: {
+      listLifecycle: () => ({ rows }),
+      getSidebarSettings: () => ({ inactiveThreadsEnabled: false, inactiveAfterHours: 6 }),
+    },
+  });
+  const cards = () => document.querySelectorAll("[data-thread-card-id]").length;
+  expect(cards()).toBe(0);
+  await waitFor(() => expect(cards()).toBe(13));
+});
+
+it("can retry a failed compact sidebar load without showing parked cards", async () => {
+  let attempts = 0;
+  renderSlot(inbox, { ...listProps, isCompactViewport: true }, {
+    sidebarThreads: { status: "ready", threads: [thread()], projects: [] },
+    rpc: {
+      listLifecycle: () => {
+        if (++attempts === 1) throw new Error("Offline");
+        return { rows: [] };
+      },
+      getSidebarSettings: () => ({ inactiveThreadsEnabled: false, inactiveAfterHours: 6 }),
+    },
+  });
+  const retry = await screen.findByRole("button", { name: /Try again/ });
+  expect(document.querySelector("[data-thread-card-id]")).toBeNull();
+  fireEvent.click(retry);
+  await screen.findByText("A thread");
+});
